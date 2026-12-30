@@ -77,6 +77,10 @@ class TestV543VideoAdditions(unittest.TestCase):
         self.assertIn("不新增焦段、机位参数或运镜次数上限", CONT)
         self.assertIn("一次停滞只用一种", CHAIN)
         self.assertIn("一次停滞只用一种", CONT)
+        self.assertIn("「黑白冲击帧」按[减速器配额](combat-density.md#减速器配额)处理", CHAIN)
+        self.assertIn("两处不同时按独立黑白闪实现", CHAIN)
+        self.assertIn("短震与长震二选一", CONT)
+        self.assertIn("黑白闪配额", CHAIN)
 
 
 if __name__ == "__main__":
