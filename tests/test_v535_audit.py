@@ -18,9 +18,9 @@ def _md():
 
 class TestV535ConvergenceAudit(unittest.TestCase):
     def test_version_and_release_notes(self):
-        self.assertIn('version: "5.4.0"', ENTRY)
-        self.assertIn("- **v5.4.0（", README)
-        self.assertIn("公开版（v5.4.0）", SOURCE)
+        self.assertIn('version: "5.4.1"', ENTRY)
+        self.assertIn("- **v5.4.1（", README)
+        self.assertIn("公开版（v5.4.1）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
 
     def test_fasang_topic_policy_consistent_across_pages(self):
@@ -62,7 +62,7 @@ class TestV535ConvergenceAudit(unittest.TestCase):
             s = p.read_text(encoding="utf-8")
             versions.update(re.findall(r'version: "([0-9.]+)"', s))
             counts.update(re.findall(r"assertEqual\(len\((?:refs|list\([^)]*glob\([^)]*\)\))\), (\d+)\)", s))
-        self.assertEqual(versions, {"5.4.0"}, versions)
+        self.assertEqual(versions, {"5.4.1"}, versions)
         self.assertEqual(counts, {"69"}, counts)
 
     def test_eval_commands_reference_existing_scripts(self):

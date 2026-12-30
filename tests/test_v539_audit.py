@@ -37,14 +37,14 @@ def fenced(path):
 
 class TestV539OneShotAudit(unittest.TestCase):
     def test_version_and_counts(self):
-        self.assertIn('version: "5.4.0"', ENTRY)
-        self.assertIn("- **v5.4.0（", README)
-        self.assertIn("公开版（v5.4.0）", SOURCE)
+        self.assertIn('version: "5.4.1"', ENTRY)
+        self.assertIn("- **v5.4.1（", README)
+        self.assertIn("公开版（v5.4.1）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
         versions = set()
         for p in (ROOT / "tests").glob("test_*.py"):
             versions.update(re.findall(r'version: "([0-9.]+)"', p.read_text(encoding="utf-8")))
-        self.assertEqual(versions, {"5.4.0"}, versions)
+        self.assertEqual(versions, {"5.4.1"}, versions)
 
     def test_dismemberment_ban_scoped_by_damage_scale(self):
         neg = (REFS / "negative-constraints.md").read_text(encoding="utf-8")

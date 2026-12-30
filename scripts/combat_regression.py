@@ -161,6 +161,10 @@ def recount(root):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 2 and sys.argv[1] in ("-h", "--help"):
+        print("用法 python3 -IB scripts/combat_regression.py 盲测目录")
+        print("只读复核预登记、封稿、时间轴与逐项引文，按两位评审的原始分等权相加。")
+        sys.exit(0)
     try:
         require(len(sys.argv) == 2, "用法 python3 -IB scripts/combat_regression.py 盲测目录")
         result = recount(Path(sys.argv[1]))

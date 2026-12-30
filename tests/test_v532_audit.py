@@ -24,9 +24,9 @@ def _defined_flags():
 
 class TestV532ImplementationAudit(unittest.TestCase):
     def test_version_and_counts(self):
-        self.assertIn('version: "5.4.0"', ENTRY)
-        self.assertIn("v5.4.0", (ROOT / "README.md").read_text(encoding="utf-8"))
-        self.assertIn("公开版（v5.4.0）", (ROOT / "SOURCE.md").read_text(encoding="utf-8"))
+        self.assertIn('version: "5.4.1"', ENTRY)
+        self.assertIn("v5.4.1", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("公开版（v5.4.1）", (ROOT / "SOURCE.md").read_text(encoding="utf-8"))
         self.assertEqual(len(list((ROOT / "references").glob("*.md"))), 69)
         styles = (ROOT / "references/style-porting.md").read_text(encoding="utf-8")
         self.assertIn("## 风格库总目（84 式）", styles)

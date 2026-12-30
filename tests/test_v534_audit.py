@@ -25,9 +25,9 @@ def _section(text, start, end=None):
 
 class TestV534DecisionAndConsistencyAudit(unittest.TestCase):
     def test_version_and_release_notes(self):
-        self.assertIn('version: "5.4.0"', ENTRY)
-        self.assertIn("- **v5.4.0（", README)
-        self.assertIn("公开版（v5.4.0）", SOURCE)
+        self.assertIn('version: "5.4.1"', ENTRY)
+        self.assertIn("- **v5.4.1（", README)
+        self.assertIn("公开版（v5.4.1）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
 
     def test_json_beat_field_additive_not_replacement(self):
@@ -114,7 +114,7 @@ class TestV534DecisionAndConsistencyAudit(unittest.TestCase):
         self.assertTrue(ENTRY.startswith("---\n"))
         fm = ENTRY.split("---", 2)[1]
         self.assertIn("name: kling45-anime-director", fm)
-        self.assertIn('version: "5.4.0"', fm)
+        self.assertIn('version: "5.4.1"', fm)
         self.assertIn("HappyHorse", ENTRY)
         self.assertIn("十四个范式家族", ENTRY)
         self.assertIn("八组取最高风险", ENTRY)

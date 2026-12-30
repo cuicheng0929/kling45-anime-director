@@ -20,9 +20,9 @@ NEW_MODULES = {
 
 class MergeAdditions(unittest.TestCase):
     def test_version_bumped(self):
-        self.assertIn('version: "5.4.0"', ENTRY)
-        self.assertIn("v5.4.0", (ROOT / "README.md").read_text(encoding="utf-8"))
-        self.assertIn("v5.4.0", (ROOT / "SOURCE.md").read_text(encoding="utf-8"))
+        self.assertIn('version: "5.4.1"', ENTRY)
+        self.assertIn("v5.4.1", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("v5.4.1", (ROOT / "SOURCE.md").read_text(encoding="utf-8"))
 
     def test_new_modules_are_routed_and_bounded(self):
         for name, needles in NEW_MODULES.items():
