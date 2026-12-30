@@ -13,9 +13,9 @@ REFS = ROOT / "references"
 
 class TestV536OnePassAudit(unittest.TestCase):
     def test_version_and_release_notes(self):
-        self.assertIn('version: "5.4.2"', ENTRY)
-        self.assertIn("- **v5.4.2（", README)
-        self.assertIn("公开版（v5.4.2）", SOURCE)
+        self.assertIn('version: "5.4.3"', ENTRY)
+        self.assertIn("- **v5.4.3（", README)
+        self.assertIn("公开版（v5.4.3）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
 
     def test_fasang_allowed_topics_identical_across_pages(self):
@@ -51,7 +51,7 @@ class TestV536OnePassAudit(unittest.TestCase):
         versions = set()
         for p in (ROOT / "tests").glob("test_*.py"):
             versions.update(re.findall(r'version: "([0-9.]+)"', p.read_text(encoding="utf-8")))
-        self.assertEqual(versions, {"5.4.2"}, versions)
+        self.assertEqual(versions, {"5.4.3"}, versions)
 
 
 if __name__ == "__main__":

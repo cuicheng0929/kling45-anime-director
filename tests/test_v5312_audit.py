@@ -15,9 +15,9 @@ FRST = (REFS / "fx-prompt-recipes.md").read_text(encoding="utf-8")
 
 class TestV5312RecipesContinuation(unittest.TestCase):
     def test_version_counts_and_source_record(self):
-        self.assertIn('version: "5.4.2"', ENTRY)
-        self.assertIn("- **v5.4.2（", README)
-        self.assertIn("公开版（v5.4.2）", SOURCE)
+        self.assertIn('version: "5.4.3"', ENTRY)
+        self.assertIn("- **v5.4.3（", README)
+        self.assertIn("公开版（v5.4.3）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
         self.assertIn("69 份", README)
         self.assertIn("打斗特效提示词讲解短视频 28 段", SOURCE)
@@ -36,10 +36,11 @@ class TestV5312RecipesContinuation(unittest.TestCase):
         for t in topics:
             self.assertIn(t, CONT, t)
         headings = re.findall(r"(?m)^## ([一二三四五六七八九十]+)、", CONT)
-        self.assertEqual(len(headings), 15, headings)
-        self.assertIn("## 十五、边界让行（续配方）", CONT)
-        self.assertIn("## 附：新增十四段讲解各自落在哪", CONT)
-        rows = [l for l in CONT.split("## 附：新增十四段讲解各自落在哪", 1)[1].splitlines()
+        self.assertEqual(len(headings), 16, headings)
+        self.assertIn("## 十五、涂抹帧与板野马戏写法核对", CONT)
+        self.assertIn("## 十六、边界让行（续配方）", CONT)
+        self.assertIn("## 附：第 15–33 段讲解各自落在哪", CONT)
+        rows = [l for l in CONT.split("## 附：第 15–33 段讲解各自落在哪", 1)[1].splitlines()
                 if re.match(r"^\| (?:1[5-9]|2[0-8]) \|", l)]
         self.assertEqual(len(rows), 14)
 

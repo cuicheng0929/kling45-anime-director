@@ -32,9 +32,9 @@ def reachable():
 
 class TestV540Merge(unittest.TestCase):
     def test_version_counts_and_source_record(self):
-        self.assertIn('version: "5.4.2"', ENTRY)
-        self.assertIn("- **v5.4.2（", README)
-        self.assertIn("公开版（v5.4.2）", SOURCE)
+        self.assertIn('version: "5.4.3"', ENTRY)
+        self.assertIn("- **v5.4.3（", README)
+        self.assertIn("公开版（v5.4.3）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
         self.assertIn("69 份", README)
         self.assertIn("v5.4.0 对 WorkBuddy 资料库／上传包与 GitHub 仓库", SOURCE)
@@ -69,7 +69,7 @@ class TestV540Merge(unittest.TestCase):
             "八、动作因果链、动词规则与双向攻防", "武器双层参数",
             "九、武器双层参数与反击视觉压制六步",
             "十、镜头参与战斗、速度曲线与多人协战", "职责—窗口—接力",
-            "十一、边界让行（逻辑链）", "逐拍五问",
+            "十一、打击感三问与题材分镜链样例", "十二、边界让行（逻辑链）", "逐拍五问",
         ]
         for t in required:
             self.assertIn(t, CHAIN, t)
