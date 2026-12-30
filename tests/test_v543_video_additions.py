@@ -82,6 +82,23 @@ class TestV543VideoAdditions(unittest.TestCase):
         self.assertIn("短震与长震二选一", CONT)
         self.assertIn("黑白闪配额", CHAIN)
 
+    def test_all_angle_link_and_phrase_consistency(self):
+        """一次性全角度审计修复：同文字链接路由分歧与镜头参数正面句式。"""
+        self.assertNotIn("〔景别或焦段〕", CHAIN)
+        self.assertIn("〔景别与取景尺度〕", CHAIN)
+        recipes = (ROOT / "references/fx-prompt-recipes.md").read_text(encoding="utf-8")
+        self.assertNotIn("[画法](style-examples.md)", recipes)
+        self.assertIn("[风格示例](style-examples.md)", recipes)
+        evals = (ROOT / "evals/README.md").read_text(encoding="utf-8")
+        self.assertNotIn("[同镜示例](../references/input-and-delivery.md#起稿前保留依据)", evals)
+        self.assertIn("[起稿前保留依据](../references/input-and-delivery.md#起稿前保留依据)", evals)
+        fx_sel = (ROOT / "references/fx-selection.md").read_text(encoding="utf-8")
+        self.assertNotIn("[九段分工](2d-effects-direction.md)", fx_sel)
+        self.assertIn("[写回九段正文](2d-effects-direction.md)", fx_sel)
+        lex = (ROOT / "references/fx-craft-lexicon.md").read_text(encoding="utf-8")
+        self.assertNotIn("[七种写法](../SKILL.md#01-接住委托)", CHAIN + lex)
+        self.assertIn("[总控写法入口](../SKILL.md#01-接住委托)", CHAIN + lex)
+
 
 if __name__ == "__main__":
     unittest.main()
