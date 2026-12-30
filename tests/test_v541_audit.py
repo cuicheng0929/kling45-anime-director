@@ -34,9 +34,9 @@ def slug(title):
 
 class TestV541OnePassAudit(unittest.TestCase):
     def test_version_and_reference_count(self):
-        self.assertIn('version: "5.4.1"', ENTRY)
-        self.assertIn("- **v5.4.1（", README)
-        self.assertIn("公开版（v5.4.1）", SOURCE)
+        self.assertIn('version: "5.4.2"', ENTRY)
+        self.assertIn("- **v5.4.2（", README)
+        self.assertIn("公开版（v5.4.2）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
 
     def test_frame_freeze_single_duration(self):

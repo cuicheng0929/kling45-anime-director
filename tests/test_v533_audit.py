@@ -26,10 +26,10 @@ def _section(text, start, end=None):
 
 class TestV533ExhaustiveAudit(unittest.TestCase):
     def test_version_and_release_notes(self):
-        self.assertIn('version: "5.4.1"', ENTRY)
-        self.assertIn("- **v5.4.1（", README)
-        self.assertIn("公开版（v5.4.1）", SOURCE)
-        self.assertIn("v5.4.1", SOURCE)
+        self.assertIn('version: "5.4.2"', ENTRY)
+        self.assertIn("- **v5.4.2（", README)
+        self.assertIn("公开版（v5.4.2）", SOURCE)
+        self.assertIn("v5.4.2", SOURCE)
         self.assertEqual(len(list((ROOT / "references").glob("*.md"))), 69)
 
     def test_four_work_paths_name_unified(self):

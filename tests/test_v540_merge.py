@@ -32,9 +32,9 @@ def reachable():
 
 class TestV540Merge(unittest.TestCase):
     def test_version_counts_and_source_record(self):
-        self.assertIn('version: "5.4.1"', ENTRY)
-        self.assertIn("- **v5.4.1（", README)
-        self.assertIn("公开版（v5.4.1）", SOURCE)
+        self.assertIn('version: "5.4.2"', ENTRY)
+        self.assertIn("- **v5.4.2（", README)
+        self.assertIn("公开版（v5.4.2）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
         self.assertIn("69 份", README)
         self.assertIn("v5.4.0 对 WorkBuddy 资料库／上传包与 GitHub 仓库", SOURCE)
