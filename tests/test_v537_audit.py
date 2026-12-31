@@ -14,9 +14,9 @@ REFS = ROOT / "references"
 
 class TestV537DeepAudit(unittest.TestCase):
     def test_version_and_release_notes(self):
-        self.assertIn('version: "5.4.3"', ENTRY)
-        self.assertIn("- **v5.4.3（", README)
-        self.assertIn("公开版（v5.4.3）", SOURCE)
+        self.assertIn('version: "5.4.4"', ENTRY)
+        self.assertIn("- **v5.4.4（", README)
+        self.assertIn("公开版（v5.4.4）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
 
     def test_eval_input_table_uses_defined_model_names(self):
@@ -74,7 +74,7 @@ class TestV537DeepAudit(unittest.TestCase):
         versions = set()
         for p in (ROOT / "tests").glob("test_*.py"):
             versions.update(re.findall(r'version: "([0-9.]+)"', p.read_text(encoding="utf-8")))
-        self.assertEqual(versions, {"5.4.3"}, versions)
+        self.assertEqual(versions, {"5.4.4"}, versions)
 
 
 if __name__ == "__main__":

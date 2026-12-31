@@ -15,9 +15,9 @@ FRST = (REFS / "fx-prompt-recipes.md").read_text(encoding="utf-8")
 
 class TestV5312RecipesContinuation(unittest.TestCase):
     def test_version_counts_and_source_record(self):
-        self.assertIn('version: "5.4.3"', ENTRY)
-        self.assertIn("- **v5.4.3（", README)
-        self.assertIn("公开版（v5.4.3）", SOURCE)
+        self.assertIn('version: "5.4.4"', ENTRY)
+        self.assertIn("- **v5.4.4（", README)
+        self.assertIn("公开版（v5.4.4）", SOURCE)
         self.assertEqual(len(list(REFS.glob("*.md"))), 69)
         self.assertIn("69 份", README)
         self.assertIn("打斗特效提示词讲解短视频 28 段", SOURCE)

@@ -23,11 +23,11 @@ def _all_md():
 
 class TestV531FullAudit(unittest.TestCase):
     def test_version_and_source_label(self):
-        self.assertIn('version: "5.4.3"', ENTRY)
-        self.assertIn("v5.4.3", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn('version: "5.4.4"', ENTRY)
+        self.assertIn("v5.4.4", (ROOT / "README.md").read_text(encoding="utf-8"))
         source = (ROOT / "SOURCE.md").read_text(encoding="utf-8")
-        self.assertIn("v5.4.3", source)
-        self.assertIn("公开版（v5.4.3）", source)
+        self.assertIn("v5.4.4", source)
+        self.assertIn("公开版（v5.4.4）", source)
 
     def test_no_broken_links_or_anchors(self):
         docs = _all_md()

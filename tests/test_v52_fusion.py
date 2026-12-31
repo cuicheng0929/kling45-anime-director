@@ -20,9 +20,9 @@ NEW_MODULES = {
 
 class V52Fusion(unittest.TestCase):
     def test_version_and_counts(self):
-        self.assertIn('version: "5.4.3"', ENTRY)
-        self.assertIn("v5.4.3", (ROOT / "README.md").read_text(encoding="utf-8"))
-        self.assertIn("v5.4.3", (ROOT / "SOURCE.md").read_text(encoding="utf-8"))
+        self.assertIn('version: "5.4.4"', ENTRY)
+        self.assertIn("v5.4.4", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("v5.4.4", (ROOT / "SOURCE.md").read_text(encoding="utf-8"))
         refs = list((ROOT / "references").glob("*.md"))
         self.assertEqual(len(refs), 69)
         self.assertIn("69 份", (ROOT / "README.md").read_text(encoding="utf-8"))

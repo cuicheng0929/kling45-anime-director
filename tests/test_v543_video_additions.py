@@ -13,10 +13,10 @@ CONT = (ROOT / "references/fx-prompt-recipes-2.md").read_text(encoding="utf-8")
 
 class TestV543VideoAdditions(unittest.TestCase):
     def test_version_genealogy(self):
-        self.assertIn('version: "5.4.3"', ENTRY)
-        self.assertIn("- **v5.4.3（", README)
-        self.assertIn("公开版（v5.4.3）", SOURCE)
-        self.assertLess(README.index("- **v5.4.3（"), README.index("- **v5.4.2（"))
+        self.assertIn('version: "5.4.4"', ENTRY)
+        self.assertIn("- **v5.4.4（", README)
+        self.assertIn("公开版（v5.4.4）", SOURCE)
+        self.assertLess(README.index("- **v5.4.4（"), README.index("- **v5.4.2（"))
         self.assertLess(README.index("- **v5.4.2（"), README.index("- **v5.4.1（"))
         self.assertIn("v5.4.3 按单真源增量吸收", SOURCE)
         self.assertIn("v5.4.2 把", SOURCE)
@@ -25,7 +25,7 @@ class TestV543VideoAdditions(unittest.TestCase):
         versions = set()
         for p in (ROOT / "tests").glob("*.py"):
             versions.update(re.findall(r'version: "(5\.\d+\.\d+)"', p.read_text(encoding="utf-8")))
-        self.assertEqual(versions, {"5.4.3"}, versions)
+        self.assertEqual(versions, {"5.4.4"}, versions)
 
     def test_three_questions_and_two_story_chains(self):
         for tok in ("打击感三问", "力从哪来", "疼怎么给", "特效怎么写才酷炫",
