@@ -44,7 +44,8 @@ class TestV544KL45ThreeTips(unittest.TestCase):
         self.assertIn("不设层数上限", CRAFT)
 
     def test_deferrals_and_no_new_hard_params(self):
-        for tok in ("黑白闪配额", "顿帧三级", "一次停滞只用一种", "不写焦段／光圈／物距"):
+        for tok in ("[减速器配额](combat-density.md#减速器配额)", "顿帧三级",
+                    "一次停滞只用一种", "不写焦段／光圈／物距"):
             self.assertIn(tok, CRAFT)
         self.assertIn("不新增字数阈值", CHAIN)
         for tok in ("24mm", "35mm", "T2.8", "f/1.4", "fps", "Seedance", "HappyHorse"):
